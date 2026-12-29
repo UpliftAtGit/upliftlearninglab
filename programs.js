@@ -12,10 +12,13 @@
    ========================================================================== */
 
 window.SITE = {
-  // Google Form used by every "Apply Now" / "Refer a Friend" button.
-  // `entry` is the pre-filled "program" question; each program's `formValue`
-  // must match one of that question's options in the form exactly.
-  formBase: "https://docs.google.com/forms/d/e/1FAIpQLScKvFfQlvdnz0xg8umK5b3DxG_j9bBd4PlDQXLQAKbBudY4eg/viewform?usp=pp_url&entry.1176413363=",
+  // Registration form ("https://forms.gle/VU51RnsuB1WxXRuk9" resolves to this URL; the short
+  // link cannot carry pre-filled values, so the full viewform URL is used).
+  formBase: "https://docs.google.com/forms/d/e/1FAIpQLSefshi_5RASnf2lmHX3WSXMhyGWTsDHywVIyDzGnuWvQe1bHA/viewform?usp=pp_url",
+  // Entry id of the form's "Program Name" question, e.g. 123456789 (from a pre-filled link,
+  // the part "entry.123456789="). While null, the buttons open the form without a program.
+  // Each program's `formValue` is sent into that question.
+  programEntry: "1784085046",
   email: "info@upliftlearninglab.com",
   whatsapp: "+91 9000231332",
   defaultFees: "Please contact us for fee details at Email:info@upliftlearninglab.com or WhatsApp: +91 9000231332",

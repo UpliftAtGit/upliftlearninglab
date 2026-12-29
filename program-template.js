@@ -3,7 +3,7 @@
 (function () {
   var S = window.SITE, P = (window.PROGRAMS || []).filter(function (p) { return !p.hidden; });
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
-  var formUrl = function (p) { return S.formBase + encodeURIComponent(p.formValue || p.title); };
+  var formUrl = function (p) { return S.formBase + (S.programEntry ? "&entry." + S.programEntry + "=" + encodeURIComponent(p.formValue || p.title) : ""); };
   var pill = function (t) { return '<span class="pill">' + esc(t) + '</span>'; };
   var stat = function (label, value) { return '<div class="fact"><p class="fact-l">' + esc(label) + '</p><p class="fact-v">' + esc(value) + '</p></div>'; };
   var box = function (html) { return '<div class="tbox">' + html + '</div>'; };
