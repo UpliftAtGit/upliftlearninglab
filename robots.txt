@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://upliftlearninglab.com/sitemap.xml

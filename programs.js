@@ -7,6 +7,10 @@
    Cards (Programs section) and detail pages (Learn More) are generated from this
    file by program-template.js. index.html does not need to change.
 
+   After ANY change here run:  node tools/build.js   then commit everything it changed.
+   It regenerates the home-page cards, /programs/<id>/ pages, sitemap.xml and robots.txt.
+   Optional SEO override per program: seo: { title: "...", description: "..." } (else auto-generated).
+
    Optional fields: `stack`, `roadmap`, `projects`, `aiFeatures`, `note`
    — leave them out and that block simply doesn't render (e.g. Everyone Can Code).
    ========================================================================== */
@@ -19,6 +23,14 @@ window.SITE = {
   // the part "entry.123456789="). While null, the buttons open the form without a program.
   // Each program's `formValue` is sent into that question.
   programEntry: "1784085046",
+  // ---- SEO / business details (used by tools/build.js) ----
+  url: "https://upliftlearninglab.com",
+  name: "Uplift Learning Lab",
+  tagline: "Uplifting Minds Through Art of Doing",
+  logo: "Uplift Learning Lab WBG.jpeg",
+  ogImage: "og-home.jpg",
+  instagram: "https://www.instagram.com/upliftlearninglab/",
+  address: { street: "1st Floor, Cohort Coworking Space, M R Prime, Survey No. 6, BP Raju Marg, Whitefield's, Kondapur", city: "Hyderabad", region: "Telangana", postalCode: "500081", country: "IN" },
   email: "info@upliftlearninglab.com",
   whatsapp: "+91 9000231332",
   defaultFees: "Please contact us for fee details at Email:info@upliftlearninglab.com or WhatsApp: +91 9000231332",
@@ -229,7 +241,7 @@ window.PROGRAMS = [
   {
     id: "everyone-can-code",
     title: "Everyone Can Code",
-    image: "Everyone Can Code.png",
+    image: "Everyone Can Code.jpg",
     duration: "4 Months", mode: "Online", level: "Advanced",
     formValue: "Everyone Can Code",
     headline: "Master Language-Agnostic Coding and Problem-Solving",
