@@ -11,7 +11,8 @@
    It regenerates the home-page cards, /programs/<id>/ pages, sitemap.xml and robots.txt.
    Optional SEO override per program: seo: { title: "...", description: "..." } (else auto-generated).
 
-   Optional fields: `stack`, `roadmap`, `projects`, `aiFeatures`, `note`
+   Optional fields: `stack`, `roadmap` (month `notes`), `outcomes`, `projects` (`points`
+   replaces the m3/m4 lines), `aiFeatures`, `note`
    — leave them out and that block simply doesn't render (e.g. Everyone Can Code).
    ========================================================================== */
 
@@ -235,6 +236,121 @@ window.PROGRAMS = [
     ],
     note: "Extra practice idea: campus events platform with organizer, registration, and capacity workflows. Use synthetic healthcare and financial records and simulated payment or decision workflows.",
     eligibility: AI_STACK_ELIGIBILITY
+  },
+
+  /* ===================================================================== */
+  {
+    id: "ai-forward-deployed-engineering",
+    title: "AI Forward Deployed Engineering",
+    image: "AI Forward Deployed Engineering.png",
+    duration: "6 Months",
+    mode: "Classroom",
+    level: "New & Experienced",
+    formValue: "AI Forward Deployed Engineering",
+    headline: "From your first pull request to a customer handover",
+    stack: "Python, Java, JavaScript or an approved alternative · SQL · NoSQL · React · Docker · CI/CD · MCP · A2A",
+    intro: "Build a full-stack application, add an evaluated AI workflow, and deliver a staging pilot that addresses a customer problem. Six months take you from problem solving and SQL to a benchmarked, monitored AI pilot that you hand over.",
+    seo: { description: "6-month AI Forward Deployed Engineering program: full stack, agentic AI, evaluation and AgentOps. 3 industry projects and an AI pilot. Kondapur, Hyderabad." },
+    stats: [
+      ["6", "months"],
+      ["24", "weeks"],
+      ["3", "projects, 3 industries"],
+      ["1", "AI pilot, handed over"]
+    ],
+    why: [
+      "Every Month 1 assignment follows the same professional loop: fork the repo, clone your fork, solve it, push your code, open a pull request.",
+      "Month 2 is team work: you resolve real merge conflicts and design your three projects.",
+      "Months 3 and 4 build, test and connect all three projects. Months 5 and 6 turn one of them into an AI pilot that you hand over.",
+      "Job preparation runs throughout: résumé, GitHub portfolio and mock interviews."
+    ],
+    learn: [
+      "Month 1 — Problem Solving & SQL: a tested command-line workflow and SQL queries.",
+      "Month 2 — Object-Oriented Design, SOLID & NoSQL: tested domain models for your three projects, with a NoSQL repository.",
+      "Month 3 — Backend Engineering by Language: independently built APIs and a reviewed AI-assisted extension.",
+      "Month 4 — Frontend Engineering: accessible React applications connected to the APIs.",
+      "Month 5 — Agentic AI Foundations & System Design: a grounded AI feature and a bounded agent prototype.",
+      "Month 6 — Agent Engineering, Evaluation & AgentOps: a benchmarked, monitored staging pilot and customer handover."
+    ],
+    roadmap: [
+      { month: "Month 1", title: "Problem Solving & SQL", subtitle: "Weeks 1 to 4. Solo work: write, test and explain small programs in one primary language. Every assignment goes through GitHub.", weeks: [
+          { n: 1, text: "Input, output and decisions: variables, types, operators and branching; validate input and test boundary values. SQL: SELECT, WHERE, ORDER BY, LIMIT and NULL values.", extra: [["GitHub", "Fork, clone, commit, push, and open your first pull request."], ["AI", "Ask AI to explain code line by line, then explain it back in your own words."]] },
+          { n: 2, text: "Loops, functions and patterns: counted and condition-based loops, nested loops and reusable functions. SQL: COUNT, SUM, AVG, GROUP BY and HAVING.", extra: [["GitHub", "Use branches and clear commits, and respond to reviews."], ["AI", "Solve it yourself first, then ask AI to review your solution."]] },
+          { n: 3, text: "Arrays, lists and strings: traverse and search sequences, count frequencies, normalize and parse strings. SQL: related tables with keys, inner and left joins.", extra: [["AI", "Find and fix the mistakes in AI-written solutions."]] },
+          { n: 4, text: "Problem decomposition: split a specification into functions, trace failures, test edge cases and compare solutions. SQL: subqueries, constraints, INSERT, UPDATE and DELETE on a sandbox dataset.", extra: [["AI", "Use AI to suggest test cases, then judge which ones matter."], ["Career", "Set up your GitHub profile with your merged work."]] }
+        ], notes: [
+          ["New developers", "Use guided traces and starter test cases. Build a command-line ticket classifier or order validator and answer business questions using SQL."],
+          ["Experienced developers", "Complete a diagnostic, then extend the same brief with ambiguity resolution, complexity trade-offs, boundary tests, and an index or query-plan comparison."],
+          ["Assessment", "Independently implement a small program from examples, explain the test cases, and write SQL joins and aggregate queries."]
+        ] },
+      { month: "Month 2", title: "Object-Oriented Design, SOLID & NoSQL", subtitle: "Weeks 5 to 8. Group work in one shared repository. Model your three projects as maintainable designs and select suitable storage.", weeks: [
+          { n: 5, text: "Domain modelling: entities, value objects and business rules; classes, encapsulation and composition. Unit-test business rules and compare a domain model with its stored representation.", extra: [["Project", "Choose three briefs, one from each industry."], ["Team", "Plan the group assignment on a GitHub Projects board."]] },
+          { n: 6, text: "Interfaces and SOLID: inheritance, polymorphism and refactoring around the SOLID principles. Replace a data adapter with a test double and record where a simpler design is sufficient.", extra: [["Team", "Review each other’s pull requests and resolve merge conflicts."], ["Customer", "Interview a mock customer and write user stories."]] },
+          { n: 7, text: "Language-specific design (Python dataclasses and protocols, Java records and streams, JavaScript modules and async/await, or equivalents). Test exceptions and validation, keeping domain rules independent of storage.", extra: [["Team", "Debug an existing codebase, fix the bug, and add a test. Use AI to navigate it."]] },
+          { n: 8, text: "Document modelling: design the same workflow as a relational schema and a MongoDB document model. Use CRUD, indexes, aggregation, embedding and references, and explain the storage choice.", extra: [["Project", "Present your data models and API contracts for review."], ["Career", "Draft your résumé."]] }
+        ], notes: [
+          ["New developers", "Turn your three project briefs into small domain models, add tests, and implement one MongoDB repository."],
+          ["Experienced developers", "Refactor an existing code sample, compare storage designs, and document compatibility and migration trade-offs."],
+          ["Assessment", "Present a tested domain model, an example SOLID refactor, and a NoSQL design with a reasoned storage choice."]
+        ] },
+      { month: "Month 3", title: "Backend Engineering by Language", subtitle: "Weeks 9 to 12. Build a baseline API yourself for each of your three projects, then use AI on a scoped extension against the same standards.", weeks: [
+          { n: 9, text: "HTTP and API contracts: REST routes, status codes, validation and an OpenAPI contract from written acceptance criteria.", extra: [["AI", "Use GenAI to review the contract and suggest missing examples. Manually verify responses and error cases."], ["Project", "Build the first workflow for each project."], ["Python", "Routes + Pydantic models"], ["Java", "Spring Web + DTO validation"], ["Node.js", "Routes + middleware + request schemas"], ["C#", "Controllers + validation"]] },
+          { n: 10, text: "Persistence and business logic: services, repositories, schema changes and transactional rules.", extra: [["AI", "Ask a coding agent to implement a bounded filter or pagination feature in a branch. Inspect its changes and verify database behavior."], ["Project", "Connect all three projects to their databases."], ["Python", "SQLAlchemy + Alembic + PostgreSQL"], ["Java", "Spring Data JPA + Flyway + PostgreSQL"], ["Node.js", "Mongoose + MongoDB schemas/indexes"], ["C#", "EF Core + PostgreSQL"]] },
+          { n: 11, text: "Identity and reliability: library-based authentication, role checks, predictable errors and logs.", extra: [["AI", "Have AI propose authorization and failure-path test cases. Confirm expected behavior through integration tests."], ["Project", "Add sign-in and roles to your projects."], ["Python", "Dependencies, auth, errors"], ["Java", "Spring Security + exception handling"], ["Node.js", "Library-based auth + error middleware"], ["C#", "ASP.NET Core authorization + error handling"]] },
+          { n: 12, text: "Testing and release: integration tests, setup documentation and running the service locally with its dependencies.", extra: [["AI", "Use an agent to draft tests and documentation for an extension. Run them, review the diff, and produce a tested pull request."], ["Career", "First mock technical interview."], ["Python", "pytest, API tests and Docker"], ["Java", "JUnit, integration tests and Docker"], ["Node.js", "API integration tests and Docker"], ["C#", "xUnit integration tests and Docker"]] }
+        ], notes: [
+          ["New developers", "Ship one authenticated CRUD workflow with tests for each project."],
+          ["Experienced developers", "Extend an existing API with idempotency or backward compatibility and explain the trade-offs."],
+          ["Assessment", "A documented API, a passing baseline test suite, and a reviewed AI-assisted pull request."]
+        ] },
+      { month: "Month 4", title: "Frontend Engineering", subtitle: "Weeks 13 to 16. Build an accessible React interface, then extend it with AI-assisted development. Finish all three projects, then choose one as your AI pilot.", weeks: [
+          { n: 13, text: "Browser and UI foundations: responsive layouts with semantic HTML, CSS and JavaScript; keyboard navigation and form labels.", extra: [["AI", "Draft component variations from the design brief. Verify responsive behavior and remove unnecessary generated code."], ["Project", "Build the key screens for your three projects."]] },
+          { n: 14, text: "Components and state: React components, routes, forms and validation, with JavaScript or TypeScript for props and API payloads.", extra: [["AI", "Assign a scoped component or form change to a coding agent. Specify keyboard behavior and assert validation rules."], ["Customer", "Show your screens to a mock customer and act on the feedback."]] },
+          { n: 15, text: "API integration and UX: connect to your Month 3 API, build protected views and handle loading, empty, error and retry states.", extra: [["AI", "Use an agent to implement a search or review flow with mock responses. Confirm data access and failure states manually."], ["Project", "Connect each project’s screens to its API."]] },
+          { n: 16, text: "Verification and staging: component and end-to-end tests, a browser smoke test and deployment to staging.", extra: [["AI", "Generate a test outline and release notes, then validate the tests and browser behavior before merging."], ["Project", "Deploy the project you chose as your pilot."], ["Career", "Write project READMEs and tidy your GitHub portfolio."]] }
+        ], notes: [
+          ["New developers", "Deliver a list, detail view, and accessible form for one complete workflow per project, connected to the API."],
+          ["Experienced developers", "Extend an existing UI with role-specific navigation, a measured performance improvement, and stronger regression coverage."],
+          ["Assessment", "A staging demo with a manual baseline, a reviewed AI-assisted extension, and evidence from browser and accessibility checks."]
+        ] },
+      { month: "Month 5", title: "Agentic AI Foundations & System Design", subtitle: "Weeks 17 to 20. From a client workflow and an LLM prototype to a justified agent architecture. From here, all your work goes into your pilot.", weeks: [
+          { n: 17, text: "AI-enabled systems and LLMs: map the customer workflow, data boundary and baseline KPI. Compare rules, an LLM feature and an agent; practise prompting, structured outputs and bounded autonomy.", extra: [["Project", "Create a use-case brief and build a typed extraction or classification prototype with a manual fallback."], ["Customer", "Agree the problem and the KPI with your mock customer."]] },
+          { n: 18, text: "RAG and grounding: ingest approved documents, create embeddings, retrieve passages and generate cited answers. Test retrieval and abstention when evidence is missing.", extra: [["Project", "Build a grounded AI feature. Report retrieval misses and unsupported answers separately."]] },
+          { n: 19, text: "Architecture and trade-offs: pipelines, single agents and multi-agent orchestration, compared on quality, latency, cost, reliability and maintainability.", extra: [["Project", "Write an architecture decision record and draw the workflow, tool permissions, approval points, and fallbacks."], ["Career", "Practise defending your design in an interview."]] },
+          { n: 20, text: "Reasoning, planning and action: a bounded loop with typed function calls and short-lived state. Compare direct SDK code with a framework such as LangGraph.", extra: [["Project", "Deliver a single-agent prototype over mock data with tool traces, a stop condition, and a human review step."]] }
+        ], notes: [
+          ["New developers", "Use a starter corpus and implement a single-agent workflow with a read-only tool. Walk through its state and fallback."],
+          ["Experienced developers", "Benchmark a deterministic baseline against an agent, prototype a coordination pattern, and justify the design using observed trade-offs."],
+          ["Assessment", "A working AI prototype and a design decision supported by evidence from the case study."]
+        ] },
+      { month: "Month 6", title: "Agent Engineering, Evaluation & AgentOps", subtitle: "Weeks 21 to 24. Build, benchmark, deploy and hand over an agentic system in a customer-style pilot.", weeks: [
+          { n: 21, text: "Tools, memory and interoperability: tool schemas, scoped access, state and memory boundaries, retries and approvals. Connect a sandbox tool with Model Context Protocol (MCP) and demonstrate Agent2Agent (A2A) handoffs.", extra: [["Project", "Integrate the agent with the full-stack app. Show a tool call, a state transition, and a human escalation."]] },
+          { n: 22, text: "Testing and benchmarking: component, integration and held-out scenario tests. Score task success, grounding, tool selection, latency and cost. Test failures and approval paths.", extra: [["Project", "Compare the agent with the baseline and review user acceptance testing (UAT) scenarios with a mock stakeholder."], ["Career", "Mock FDE interview with a customer scenario."]] },
+          { n: 23, text: "Deployment and AgentOps: Docker and CI/CD, traces, monitoring, alerts, config versioning and rollback.", extra: [["Project", "Deploy to staging with a dashboard, runbook, and a rehearsed rollback or recovery."], ["Career", "Finalize your résumé and portfolio."]] },
+          { n: 24, text: "Forward deployment capstone: demo the pilot with realistic scenarios and failure recovery. Compare results with the original KPI and estimate ROI using stated assumptions.", extra: [["Project", "Hand over the repository, evaluation report, architecture decision, deployment runbook, and next-iteration backlog."], ["Career", "Final mock interviews, using your pilot as the story."]] }
+        ], notes: [
+          ["New developers", "Ship a single-agent workflow with one or two tools, assisted interoperability labs, and a reproducible staging deployment."],
+          ["Experienced developers", "Implement an MCP integration and evaluate whether A2A or multi-agent coordination is justified. Defend permissions, failure handling, and rollout decisions."],
+          ["Assessment", "A staging capstone with a repeatable benchmark, production-readiness evidence, and a customer handover."]
+        ] }
+    ],
+    outcomes: [
+      "Design an agentic system and defend its architecture trade-offs.",
+      "Build the workflow from scratch with production-readiness controls.",
+      "Evaluate it with a repeatable benchmark.",
+      "Operate it with deployment, monitoring, and recovery procedures."
+    ],
+    projectsIntro: "Pick one customer problem from each industry. Later, one becomes your AI pilot.",
+    projects: [
+      { industry: "E-commerce & logistics", name: "Order Exception Desk", desc: "Delayed and stuck orders get lost between teams.", points: [["Build", "An exception queue with owners, statuses, and notes."], ["AI pilot", "Suggests a likely cause and next action for a person to approve."]] },
+      { industry: "E-commerce & logistics", name: "Returns Triage", desc: "Refund reviews are slow because every request is read by hand.", points: [["Build", "A return form and a review queue."], ["AI pilot", "Classifies the reason and cites the returns policy."]] },
+      { industry: "Banking & financial services", name: "Loan Document Check", desc: "Applications stall over missing or mismatched details.", points: [["Build", "An application tracker with reviewer stages."], ["AI pilot", "Extracts details and flags gaps. A reviewer decides."]] },
+      { industry: "Banking & financial services", name: "Payment Dispute Desk", desc: "Dispute evidence is scattered, so cases take too long.", points: [["Build", "A case timeline with an evidence list."], ["AI pilot", "Drafts a case summary that links to its sources."]] },
+      { industry: "Healthcare", name: "Claims Intake Review", desc: "Claims reach reviewers with paperwork missing.", points: [["Build", "A claim form, a checklist, and a status history."], ["AI pilot", "Checks each claim against the checklist and drafts a request."]] },
+      { industry: "Healthcare", name: "Clinic Help Desk", desc: "Staff answer the same routine questions all day.", points: [["Build", "A request inbox with replies and handoffs."], ["AI pilot", "Answers from approved documents. Sends medical questions to staff."]] },
+      { industry: "Healthcare", name: "Discharge Follow-Up Planner", desc: "Administrative follow-ups are missed after discharge.", points: [["Build", "A task board with owners and due dates."], ["AI pilot", "Turns notes into draft tasks for staff to approve."]] }
+    ],
+    note: "Ground rules: use synthetic healthcare and financial records and simulated payment or decision workflows. A person approves every decision that affects a customer or patient.",
+    eligibility: "Two entry paths. New developers (freshers and career switchers): start with guided coding labs and build one feature at a time; no prior professional development experience is assumed. Experienced developers: take an entry diagnostic, then work on the same milestones with deeper architecture, integration, reliability, and performance requirements."
   },
 
   /* ===================================================================== */

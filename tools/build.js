@@ -83,10 +83,10 @@ const card = p => `<div class="card">
 
 const roadmap = p => `<div class="stack-block"><h2>Curriculum</h2>${p.roadmap.map(m =>
   `<div class="month"><h4><span class="mtag">${esc(m.month)}</span> ${esc(m.title)}</h4><p class="msub">${esc(m.subtitle)}</p><div class="weeks">${m.weeks.map(w =>
-    `<div class="week"><strong>Week ${w.n}</strong><p>${esc(w.text)}</p>${(w.extra || []).map(e => `<p class="x"><b class="lbl lbl-${esc(e[0].toLowerCase())}">${esc(e[0])}</b> ${esc(e[1])}</p>`).join("")}</div>`).join("")}</div></div>`).join("")}</div>`;
+    `<div class="week"><strong>Week ${w.n}</strong><p>${esc(w.text)}</p>${(w.extra || []).map(e => `<p class="x"><b class="lbl lbl-${esc(e[0].toLowerCase())}">${esc(e[0])}</b> ${esc(e[1])}</p>`).join("")}</div>`).join("")}</div>${(m.notes || []).map(t => `<p class="x"><b class="lbl">${esc(t[0])}</b> ${esc(t[1])}</p>`).join("")}</div>`).join("")}</div>`;
 
 const projects = p => `<div class="stack-block"><h2>Choose your three projects</h2><p class="msub">${esc(p.projectsIntro || "")}</p><div class="projgrid">${p.projects.map((j, i) =>
-  `<div class="proj"><span class="ind">${esc(j.industry)}</span><h5>${i + 1}. ${esc(j.name)}</h5><p>${esc(j.desc)}</p><p class="x"><b class="lbl">Month 3</b> ${esc(j.m3)}</p><p class="x"><b class="lbl">Month 4</b> ${esc(j.m4)}</p></div>`).join("")}</div>` +
+  `<div class="proj"><span class="ind">${esc(j.industry)}</span><h5>${i + 1}. ${esc(j.name)}</h5><p>${esc(j.desc)}</p>${(j.points || [["Month 3", j.m3], ["Month 4", j.m4]]).map(t => `<p class="x"><b class="lbl">${esc(t[0])}</b> ${esc(t[1])}</p>`).join("")}</div>`).join("")}</div>` +
   (p.aiFeatures ? `<h4 style="margin:18px 0 6px">Give your capstone one AI feature, such as:</h4><ul class="list">${p.aiFeatures.map(a => `<li><strong>${esc(a[0])}:</strong> ${esc(a[1])}</li>`).join("")}</ul>` : "") +
   (p.note ? `<p class="msub" style="margin-top:12px">${esc(p.note)}</p>` : "") + "</div>";
 
@@ -103,6 +103,7 @@ ${p.stats ? `<div class="statrow">${p.stats.map(s => `<div><b>${esc(s[0])}</b><s
 <div class="two">${box(`<h2>Why this program</h2><ul class="list">${p.why.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`)}${box(`<h2>What you will learn</h2><ul class="list">${p.learn.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`)}</div>
 <nav class="subnav">${tabs.map(t => `<a href="#${t[0]}">${t[1]}</a>`).join("")}</nav>
 <div id="curriculum">${p.roadmap ? roadmap(p) : ""}${p.curriculum ? `<h2>Curriculum</h2><div class="two">${p.curriculum.map(c => `<div class="cbox"><strong>${esc(c[0])}:</strong> ${esc(c[1])}</div>`).join("")}</div>` : ""}</div>
+${p.outcomes ? `<div><h2>What you will demonstrate at graduation</h2><ul class="list">${p.outcomes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
 ${p.projects ? `<div id="projects">${projects(p)}</div>` : ""}
 <div id="eligibility"><h2>Eligibility</h2><p class="para">${esc(p.eligibility)}</p></div>
 <div id="fees"><h2>Fees</h2><p class="para">${esc(p.fees || S.defaultFees)}</p></div>
@@ -119,7 +120,7 @@ const mark = (s, name, body) => {
 };
 home = mark(home, "SEO", "\n  " + head({
   title: `${S.name} — AI-Powered Full Stack Developer Training in Hyderabad`,
-  desc: "AI-powered Java, Python and MERN full stack developer programs in Kondapur, Hyderabad. Learn by doing with 3 industry projects, GitHub portfolio and mock interviews.",
+  desc: "AI-powered Java, Python, MERN and AI Forward Deployed Engineering programs in Kondapur, Hyderabad. Learn by doing with 3 industry projects, GitHub portfolio and mock interviews.",
   url: "/", image: S.ogImage, type: "website", ld: [orgLd()] }) + "\n  ");
 home = mark(home, "CARDS", "\n        " + P.map(card).join("\n        ") + "\n        ");
 write("index.html", home);
