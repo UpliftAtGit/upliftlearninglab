@@ -25,8 +25,9 @@ const pageUrl = p => "/programs/" + p.id + "/";
 const formUrl = p => S.formBase + (S.programEntry ? "&entry." + S.programEntry + "=" + encodeURIComponent(p.formValue || p.title) : "");
 const jsonld = o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, "\\u003c") + "</script>";
 const online = p => /online/i.test(p.mode);
+const both = p => online(p) && /classroom/i.test(p.mode);
 const trunc = (t, n) => t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
-const seoTitle = p => (p.seo && p.seo.title) || (p.title + " Course" + (online(p) ? "" : " in Hyderabad") + " | " + S.name);
+const seoTitle = p => (p.seo && p.seo.title) || (p.title + " Course" + (online(p) && !both(p) ? "" : " in Hyderabad") + " | " + S.name);
 const seoDesc = p => (p.seo && p.seo.description) || trunc(
   p.stack ? p.title + ": " + p.stack.replace(/ · /g, ", ") + ". " + p.duration + " " + p.mode.toLowerCase() + " program with 3 industry projects and a deployed AI capstone at " + S.name + ", Kondapur, Hyderabad."
           : p.intro.split(". ")[0] + ". " + p.duration + " " + p.mode.toLowerCase() + " program by " + S.name + ".", 158);
@@ -42,8 +43,8 @@ const courseLd = p => ({
   "@context": "https://schema.org", "@type": "Course", name: p.title, description: seoDesc(p),
   url: S.url + pageUrl(p), image: abs(p.image), inLanguage: "en",
   provider: { "@type": "EducationalOrganization", "@id": S.url + "/#org", name: S.name, url: S.url + "/" },
-  hasCourseInstance: Object.assign({ "@type": "CourseInstance", courseMode: online(p) ? "Online" : "Onsite", courseWorkload: "P" + parseInt(p.duration, 10) + "M" },
-    online(p) ? {} : { location: orgLd().address && { "@type": "Place", name: S.name, address: orgLd().address } })
+  hasCourseInstance: Object.assign({ "@type": "CourseInstance", courseMode: both(p) ? ["Onsite", "Online"] : online(p) ? "Online" : "Onsite", courseWorkload: "P" + parseInt(p.duration, 10) + (/week/i.test(p.duration) ? "W" : "M") },
+    online(p) && !both(p) ? {} : { location: orgLd().address && { "@type": "Place", name: S.name, address: orgLd().address } })
 });
 const crumbLd = p => ({
   "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

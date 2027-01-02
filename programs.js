@@ -357,27 +357,67 @@ window.PROGRAMS = [
   {
     id: "everyone-can-code",
     title: "Everyone Can Code",
-    image: "Everyone Can Code.jpg",
-    duration: "4 Months", mode: "Online", level: "Advanced",
+    image: "Everyone Can Code.png",
+    duration: "8 Weeks Classroom · 12–14 Weeks Online", mode: "Classroom & Online", level: "Foundation to Advanced",
     formValue: "Everyone Can Code",
-    headline: "Master Language-Agnostic Coding and Problem-Solving",
-    intro: "Everyone Can Code wipes away coding anxiety by replacing intimidating syntax memorization with a logic-first, \"Learn By Doing\" approach. By mastering the universal, language-agnostic fundamentals of programming, you build the core engineering infrastructure needed to effortlessly pick up any new framework or language down the line. Solving over 200+ curated logic problems ensures you develop the unshakeable confidence and problem-solving mastery required to crack both campus and lateral technical interview assessments.",
+    headline: "From your first line of code to three tested project designs",
+    stack: "Java, JavaScript or Python · OOP · SOLID · Testing · Git & GitHub",
+    intro: "A logic-first, Learn By Doing program in two modules. Foundation builds problem solving from zero. Advanced turns that into object-oriented design for three industry projects.",
+    seo: { description: "Everyone Can Code: coding foundations, OOP, SOLID and testing with 3 project designs. 8 weeks classroom in Kondapur, Hyderabad, or 12–14 weeks online." },
+    stats: [["8", "weeks classroom"], ["12–14", "weeks online"], ["80", "CleanCode assignments"], ["3", "projects, 3 industries"]],
     why: [
-      "\"Learn By Doing\" Lab Experience:  Your learning happens entirely in real-time, guided labs within structured environments with expert mentorship to ensure you build practical coding muscle memory from day one.",
-      "Logic-First, Language-Agnostic Training: Instead of trapping you inside a single framework, this program teaches you universal coding concepts that apply across Java, Python, and JavaScript. You will master the underlying engineering logic, making you highly adaptable to any tech stack.",
-      "A Highly Structured Support System: No fragmented paths or getting stuck alone. This program provides a completely clear roadmap consisting of high-impact instructor-led sessions perfectly paired with mentor-assisted lab sessions for consistent, daily practice."
+      "Learn By Doing: you practise in guided, mentor-assisted labs from day one.",
+      "Logic first: the same concepts carry across Java, JavaScript and Python.",
+      "Every assignment follows the same professional loop: fork the repo, clone your fork, solve it, push your code, open a pull request.",
+      "Job preparation runs throughout: GitHub portfolio, résumé and mock interviews."
     ],
     learn: [
-      "Advanced Problem-Solving Mastery: You will graduate having successfully tackled and solved over 200+ carefully curated logic problems, giving you the deep technical confidence and critical thinking required to crack rigorous IT interview rounds.",
-      "Production-Ready Communication: Through our \"Present, Discuss, Grow\" framework, you will gain the ability to present your technical solutions clearly, explain your architectural approach to senior developers, and successfully collaborate in professional peer reviews.",
-      "Cross-Functional Adaptability: You will emerge with a highly versatile portfolio that proves you can build clean, structured code and apply universal design principles to any real-world scenario—regardless of the area of discipline you started from."
+      "Foundation (Module 1) — Problem Solving: a tested command-line program.",
+      "Advanced (Module 2) — Object-Oriented Design & SOLID: tested domain models for your three projects."
     ],
-    curriculum: [
-      ["Language-agnostic fundamentals", "Compare and contrast Java, JavaScript and Python for programming fundamentals, OOPS, and core data structures and collections."],
-      ["Advanced language features", "Explore exception handling, threading, file handling, and language-exclusive capabilities to build robust applications."],
-      ["Practice & Labs", "100 demonstrated problems plus 150+ mentor-assisted lab problems to reinforce learning and build confidence."],
-      ["Git, GitHub portfolio, collaboration", "Learn version control workflows, repository management, branching and pull requests, and how to craft a polished GitHub portfolio for teamwork and hiring."]
+    roadmap: [
+      {
+        month: "Foundation", title: "Problem Solving",
+        subtitle: "Module 1. Solo work: write, test and explain small programs in one primary language. Every assignment goes through GitHub.",
+        weeks: [
+          { n: 1, text: "Input, output and decisions: variables, types, operators and branching; validate input and test boundary values.",
+            extra: [["Practice", "CleanCode A001–A019: converters, calculators, leap year, vote eligibility, day names."], ["GitHub", "Fork, clone, commit, push, and open your first pull request."], ["AI", "Ask AI to explain code line by line, then explain it back in your own words."]] },
+          { n: 2, text: "Loops, functions and patterns: counted and condition-based loops, nested loops and reusable functions.",
+            extra: [["Practice", "CleanCode A020–A057: FizzBuzz, prime and Armstrong numbers, sequences, star and number patterns."], ["GitHub", "Use branches and clear commits, and respond to reviews."], ["AI", "Solve it yourself first, then ask AI to review your solution."]] },
+          { n: 3, text: "Arrays, matrices and strings: traverse, search and sort sequences, count frequencies, normalize and parse strings.",
+            extra: [["Practice", "CleanCode A061–A088: searching, sorting, matrix traversals, string cleanup and substrings."], ["AI", "Find and fix the mistakes in AI-written solutions."]] },
+          { n: 4, text: "Problem decomposition: split a specification into functions, trace failures, test edge cases and compare solutions.",
+            extra: [["Practice", "Revisit the harder array and string assignments, such as subarray, water-trapping and matrix path problems."], ["AI", "Use AI to suggest test cases, then judge which ones matter."], ["Career", "Set up your GitHub profile with your merged work."]] }
+        ],
+        notes: [["Assessment", "Independently implement a small program from examples, and explain the test cases."]]
+      },
+      {
+        month: "Advanced", title: "Object-Oriented Design & SOLID",
+        subtitle: "Module 2. Group work in one shared repository. Model your three projects as maintainable, tested designs.",
+        weeks: [
+          { n: 5, text: "Domain modelling: entities, value objects and business rules; classes, encapsulation and composition. Unit-test business rules.",
+            extra: [["Project", "Choose three briefs, one from each industry."], ["Team", "Plan the group assignment on a GitHub Projects board."]] },
+          { n: 6, text: "Interfaces and SOLID: inheritance, polymorphism and refactoring around the SOLID principles. Replace an external dependency with a test double.",
+            extra: [["Team", "Review each other’s pull requests and resolve merge conflicts."], ["Customer", "Interview a mock customer and write user stories."]] },
+          { n: 7, text: "Language-specific design: collections, exceptions, file handling and concurrency basics, with Python dataclasses, Java records and streams, or JavaScript modules and async/await.",
+            extra: [["Team", "Debug an existing codebase, fix the bug, and add a test. Use AI to navigate it."]] },
+          { n: 8, text: "Testing and refactoring: bring your domain models together in a command-line application, test complete workflows and edge cases, and refactor with confidence.",
+            extra: [["Project", "Present your domain models and tests for review."], ["Career", "Draft your résumé and do a mock technical interview."]] }
+        ],
+        notes: [["Assessment", "Present a tested domain model, an example SOLID refactor, and tests for a complete workflow."]]
+      }
     ],
-    eligibility: "All individuals, especially those eager but intimidated to take their first step into programming.."
+    projectsIntro: "Advanced module: pick one brief from each industry, then design and test its domain model.",
+    projects: [
+      ["E-commerce & logistics", "Order Exception Desk", "Delayed and stuck orders get lost between teams.", "Exceptions, owners, statuses and notes.", "Only valid status changes are accepted."],
+      ["E-commerce & logistics", "Returns Triage", "Refund reviews are slow because every request is read by hand.", "Return requests, reasons and a review queue.", "Each request is routed by clear policy rules."],
+      ["Banking & financial services", "Loan Document Check", "Applications stall over missing or mismatched details.", "Applications, documents and reviewer stages.", "Missing and mismatched details are flagged."],
+      ["Banking & financial services", "Payment Dispute Desk", "Dispute evidence is scattered, so cases take too long.", "Cases, evidence items and a timeline.", "A case cannot close without its evidence."],
+      ["Healthcare", "Claims Intake Review", "Claims reach reviewers with paperwork missing.", "Claims, checklists and status history.", "Incomplete claims never reach a reviewer."],
+      ["Healthcare", "Clinic Help Desk", "Staff answer the same routine questions all day.", "Requests, replies and handoffs.", "Medical questions are always sent to staff."],
+      ["Healthcare", "Discharge Follow-Up Planner", "Administrative follow-ups are missed after discharge.", "Tasks, owners and due dates.", "Overdue follow-ups are listed correctly."]
+    ].map(([industry, name, desc, model, prove]) => ({ industry, name, desc, points: [["Model", model], ["Test", prove]] })),
+    note: "Use synthetic healthcare and financial records and simulated payment or decision workflows.",
+    eligibility: "Anyone, especially those eager but intimidated to take their first step into programming. No prior coding experience is assumed."
   }
 ];

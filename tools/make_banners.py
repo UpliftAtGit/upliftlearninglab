@@ -33,6 +33,12 @@ BANNERS = [
       chips=["Python / Java / JS","React","RAG","AI Agents","MCP","AgentOps"],
       code=[("agent = Agent(","k"),("  tools=[find_order],","t"),("  max_steps=5,","t"),(")","k"),
             ("draft = agent.run(ticket)","t"),("if reviewer.approves(draft):","a"),("    apply(draft)","t")]),
+ dict(file="Everyone Can Code.png", lang="Code", sub="Everyone Can Code",
+      accent="#f2ae32", accent2="#3b5bdb", badge="Foundation to Advanced &middot; 3 Projects",
+      use="Start from zero: problem solving first, then object-oriented design and testing",
+      chips=["Java / JS / Python","OOP","SOLID","Testing","GitHub"],
+      code=[("def is_leap(year):","k"),("    if year % 400 == 0:","t"),("        return True","t"),
+            ("    if year % 100 == 0:","t"),("        return False","t"),("    return year % 4 == 0","a")]),
 ]
 
 TPL = """<!doctype html><meta charset=utf-8><style>
